@@ -4,7 +4,6 @@ from fastapi import WebSocket
 from sqlalchemy.orm import Session
 from ..repositories import notification_repo
 
-# Diccionario para mantener las conexiones activas: user_id -> WebSocket
 _connections: dict[int, WebSocket] = {}
 
 async def register_ws(user_id: int, websocket: WebSocket):
@@ -24,7 +23,6 @@ async def push(user_id: int, payload_dict: dict):
             unregister_ws(user_id)
 
 async def broadcast(payload_dict: dict):
-    # Enviar a todos los sockets conectados
     message = json.dumps(payload_dict)
     disconnected_users = []
     
@@ -38,10 +36,8 @@ async def broadcast(payload_dict: dict):
         unregister_ws(user_id)
 
 def send(db: Session, user_id: int, title: str, message: str, ntype: str, related_reservation_id: int | None = None):
-    # 1. Persistir en base de datos siempre
     notif = notification_repo.create(db, user_id, title, message, ntype, related_reservation_id)
     
-    # 2. Intentar empujar por WebSocket si el usuario está conectado
     payload = {
         "type": "notification",
         "id": notif.id,

@@ -10,7 +10,6 @@ def auth_headers():
     token = session.get("token")
     return {"Authorization": f"Bearer {token}"} if token else {}
 
-# --- RUTAS PÚBLICAS ---
 
 @app.route("/")
 def index():
@@ -55,7 +54,6 @@ def logout():
     session.clear()
     return redirect(url_for("login"))
 
-# --- RUTAS PROTEGIDAS (Requieren Token) ---
 
 @app.route("/dashboard")
 def dashboard():
@@ -168,7 +166,6 @@ def new_reservation():
         else:
             flash("Error al crear reserva", "error")
             
-    # Para el GET, necesitamos cargar las listas para los dropdowns (select)
     rooms_resp = requests.get(f"{API}/rooms/available", headers=auth_headers())
     guests_resp = requests.get(f"{API}/guests/", headers=auth_headers())
     
@@ -187,7 +184,6 @@ def update_reservation_status(reservation_id):
     if resp.status_code == 422:
         flash("Transición de estado inválida", "error")
         
-    # Redirigir a la página de donde vino la petición (dashboard o reservations)
     referer = request.headers.get("Referer")
     if referer and "dashboard" in referer:
         return redirect(url_for("dashboard"))

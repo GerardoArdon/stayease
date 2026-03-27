@@ -36,26 +36,21 @@
     <script>
         const token = "{{ session.get('token', '') }}";
         if (token) {
-            // Conectar al WebSocket del backend
             const ws = new WebSocket(`ws://localhost:8000/ws/notifications?token=${token}`);
             
             ws.onmessage = function(event) {
                 const data = JSON.parse(event.data);
                 
-                // Si es un broadcast de que una habitación cambió de estado
                 if (data.type === "room_status_update") {
-                    // Buscar si en la página actual existe la tarjeta de esa habitación
                     const statusBadge = document.querySelector(`#room-${data.room_id}-status`);
                     if (statusBadge) {
                         statusBadge.textContent = data.new_status;
                         statusBadge.className = `badge status-${data.new_status}`;
                     }
                 } else {
-                    // Es una notificación personal (push)
                     const toast = document.getElementById("notification-toast");
                     toast.textContent = data.title;
                     toast.style.display = "block";
-                    // Ocultar después de 4 segundos
                     setTimeout(() => { toast.style.display = "none"; }, 4000);
                 }
             };

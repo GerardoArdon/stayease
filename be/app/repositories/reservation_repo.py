@@ -3,9 +3,8 @@ from datetime import date
 from ..models.reservation import Reservation
 
 def create(db: Session, room_id: int, guest_id: int, staff_id: int, check_in_date: date, check_out_date: date, nightly_rate: float, notes: str | None) -> Reservation:
-    # Calcular el monto total
     days = (check_out_date - check_in_date).days
-    total_amount = nightly_rate * max(days, 1) # Asegurar al menos 1 día de cobro
+    total_amount = nightly_rate * max(days, 1) 
 
     db_reservation = Reservation(
         room_id=room_id,

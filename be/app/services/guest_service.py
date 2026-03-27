@@ -9,7 +9,6 @@ def get_guest(db: Session, guest_id: int):
     return guest_repo.get_by_id(db, guest_id)
 
 def add_guest(db: Session, data: GuestCreate):
-    # Verificar que no exista el correo
     existing = guest_repo.get_by_email(db, data.email)
     if existing:
         return None

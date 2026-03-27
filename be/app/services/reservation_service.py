@@ -40,7 +40,6 @@ def update_reservation_status(db: Session, reservation_id: int, requesting_user_
     if not reservation:
         return None
         
-    # Validar transiciones
     current = reservation.status
     valid = False
     if current == "confirmed" and new_status in ["checked_in", "cancelled"]:
@@ -61,7 +60,6 @@ def update_reservation_status(db: Session, reservation_id: int, requesting_user_
     elif new_status == "checked_out":
         room_repo.update_status(db, room, "cleaning")
         
-        # Broadcast a todos los dashboards para actualizar la tarjeta de la habitación
         payload = {
             "type": "room_status_update",
             "room_id": room.id,
