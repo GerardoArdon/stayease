@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2>Directorio de Huéspedes</h2>
+        <a href="{{ url_for('add_guest') }}" class="btn">+ Agregar Huésped</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre Completo</th>
+                <th>Correo Electrónico</th>
+                <th>Teléfono</th>
+                <th>Documento / Pasaporte</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for guest in guests %}
+            <tr>
+                <td>#{{ guest.id }}</td>
+                <td><strong>{{ guest.full_name }}</strong></td>
+                <td>{{ guest.email }}</td>
+                <td>{{ guest.phone or 'N/A' }}</td>
+                <td>{{ guest.document_id or 'N/A' }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" style="text-align: center;">No hay huéspedes registrados.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

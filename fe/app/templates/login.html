@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width: 400px; margin: 4rem auto;">
+    <h2>Iniciar Sesión en StayEase</h2>
+    <form method="POST" action="{{ url_for('login') }}">
+        <div class="form-group">
+            <label>Usuario</label>
+            <input type="text" name="username" required>
+        </div>
+        <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" name="password" required>
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">Entrar</button>
+    </form>
+    <p style="text-align: center; margin-top: 1rem;">
+        ¿No tienes cuenta? <a href="{{ url_for('register') }}">Regístrate aquí</a>
+    </p>
+</div>
+{% endblock %}

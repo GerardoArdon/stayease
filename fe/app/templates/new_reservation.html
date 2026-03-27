@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2>Crear Nueva Reserva</h2>
+    <form method="POST" action="{{ url_for('new_reservation') }}">
+        
+        <div class="form-group">
+            <label>Seleccionar Habitación (Solo Disponibles)</label>
+            <select name="room_id" required>
+                <option value="" disabled selected>-- Elige una habitación --</option>
+                {% for room in rooms %}
+                <option value="{{ room.id }}">Habitación {{ room.room_number }} - {{ room.room_type | capitalize }} (${{ room.price_per_night }}/noche)</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Seleccionar Huésped</label>
+            <select name="guest_id" required>
+                <option value="" disabled selected>-- Elige un huésped --</option>
+                {% for guest in guests %}
+                <option value="{{ guest.id }}">{{ guest.full_name }} ({{ guest.email }})</option>
+                {% endfor %}
+            </select>
+            <small><a href="{{ url_for('add_guest') }}">¿No está en la lista? Regístralo primero.</a></small>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+                <label>Fecha de Check-In</label>
+                <input type="date" name="check_in_date" required>
+            </div>
+            <div class="form-group">
+                <label>Fecha de Check-Out</label>
+                <input type="date" name="check_out_date" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Notas Adicionales (Opcional)</label>
+            <textarea name="notes" rows="3" placeholder="Requerimientos especiales..."></textarea>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%;">Confirmar Reserva</button>
+    </form>
+</div>
+{% endblock %}
